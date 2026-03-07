@@ -1,17 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible & Optimized Website</title>
+
+  <!-- Preload critical CSS -->
+  <link rel="preload" href="assets/css/main.css" as="style">
+  <link rel="stylesheet" href="assets/css/main.css">
+
+    <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
 </head>
 <body>
 
-    <include src="src/html/header.html"></include>
+  <!-- Skip link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <h1>Text</h1>
+  <!-- Header -->
+  <include src="src/partials/header.html"></include>
 
-    <include src="src/html/footer.html"></include>
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Home Section -->
+    <section id="home" aria-labelledby="home-heading">
+      <h2 id="home-heading">Welcome</h2>
+      <p>Introduction to our website with accessibility and performance in mind.</p>
+      <figure>
+        <picture>
+          <source srcset="assets/images/window-v3-validator.avif" type="image/avif">
+          <source srcset="assets/images/window-v3-validator.webp" type="image/webp">
+          <img src="assets/images/window-v3-validator.png"
+               alt="Team working together in office" 
+               width="600" height="400"  
+               loading="lazy">
+        </picture>
+        <figcaption>Our team collaborating in the office</figcaption>
+      </figure>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Us</h2>
+      <p>We create high-performance, accessible websites.</p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" aria-labelledby="services-heading">
+      <h2 id="services-heading">Our Services</h2>
+      <article aria-labelledby="service1-heading">
+        <h3 id="service1-heading">Web Development</h3>
+        <p>Fast, responsive, and accessible websites.</p>
+      </article>
+      <article aria-labelledby="service2-heading">
+        <h3 id="service2-heading">SEO & Performance</h3>
+        <p>Optimized for speed, search engines, and user experience.</p>
+      </article>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Us</h2>
+      <form action="#" method="post" aria-label="Contact Form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Sidebar -->
+  <aside aria-labelledby="sidebar-heading">
+    <h2 id="sidebar-heading">Sidebar</h2>
+    <p>Links to resources or updates.</p>
+  </aside>
+
+  <!-- Footer -->
+  <include src="src/partials/footer.html"></include>
+
+
+  <!-- JS Modules -->
+  <script type="module" src="assets/js/main.js"></script>
 
 </body>
 </html>
